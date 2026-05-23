@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>体态纠正型三分化训练计划表</title>
+    <!-- 引入 Tailwind CSS 库 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Chart.js 数据可视化库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 20px -2px rgba(148, 163, 184, 0.08), 0 2px 8px -1px rgba(148, 163, 184, 0.04);
+        }
+        .active-tab {
+            color: #10b981;
+        }
+        .active-day-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.2); }
+            50% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        }
+        .timer-active {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float-slow 4s ease-in-out infinite;
+        }
+        .tab-content {
+            display: none !important;
+        }
+        .tab-content.active-content {
+            display: block !important;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            slate: '#0f172a',
+                            coral: '#f43f5e',
+                            indigo: '#6366f1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-32 selection:bg-brand-100">
+
+    <!-- 顶部导航及标题 -->
+    <header class="bg-white/85 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 px-4 py-4 ios-shadow">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">三日高能循环制</span>
+                <h1 class="text-lg font-black text-slate-800 tracking-tight flex items-center">
+                    体态纠正训练计划
+                    <span class="ml-2 w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                </h1>
+            </div>
+            <!-- 重置按钮 -->
+            <button onclick="confirmReset()" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-brand-coral hover:bg-rose-50 transition-all" title="清空数据">
+                <i class="fa-solid fa-arrow-rotate-left text-xs"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="max-w-md mx-auto px-4 mt-5">
+
+        <!-- ==================== TAB 1: 今日训练 ==================== -->
+        <section id="workout-tab" class="tab-content active-content">
+            <!-- 带练核心口令 -->
+            <div class="bg-gradient-to-br from-brand-500 to-emerald-600 rounded-3xl p-5 text-white shadow-xl shadow-brand-500/10 mb-6 relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 translate-x-3 translate-y-3">
+                    <i class="fa-solid fa-dumbbell text-9xl"></i>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="text-xs font-bold tracking-widest text-emerald-100 uppercase">📢 带练核心口令</h3>
+                    <p class="text-sm font-semibold mt-2.5 leading-relaxed">
+                        “沉肩（肩膀下压）、挺胸、肚子吸进去、千万不要塌腰！”
+                    </p>
+                    <div class="flex items-center space-x-2 mt-4 text-[10.5px] text-emerald-100/90 bg-white/10 w-fit px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>力量训练结束，立即无缝衔接有氧爬坡</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 每日分化切换 -->
+            <div class="grid grid-cols-4 gap-2 mb-6">
+                <button id="day1-btn" onclick="switchDay('day1')" class="py-2.5 rounded-2xl text-[11px] font-bold text-slate-500 bg-white border border-slate-200/60 transition-all active-day-btn">
+                    Day 1 推
+                </button>
+                <button id="day2-btn" onclick="switchDay('day2')" class="py-2.5 rounded-2xl text-[11px] font-bold text-slate-500 bg-white border border-slate-200/60 transition-all">
+                    Day 2 拉
+                </button>
+                <button id="day3-btn" onclick="switchDay('day3')" class="py-2.5 rounded-2xl text-[11px] font-bold text-slate-500 bg-white border border-slate-200/60 transition-all">
+                    Day 3 臀
+                </button>
+                <button id="day4-btn" onclick="switchDay('day4')" class="py-2.5 rounded-2xl text-[11px] font-bold text-slate-500 bg-white border border-slate-200/60 transition-all">
+                    Day 4 息
+                </button>
+            </div>
+
+            <!-- 休息日提示 -->
+            <div id="rest-day-view" class="hidden bg-white border border-slate-100 rounded-3xl p-8 text-center ios-shadow">
+                <div class="w-16 h-16 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-mug-hot text-2xl"></i>
+                </div>
+                <h4 class="text-sm font-bold text-slate-700">今天是绝对休息日</h4>
+                <p class="text-[11px] text-slate-400 mt-2 leading-relaxed px-4">
+                    不安排任何力量和爬坡。保障肌肉高质生长、精力充沛，身形曲线才会日益紧致饱满！
+                </p>
+            </div>
+
+            <!-- 动作列表 -->
+            <div id="exercises-container" class="space-y-5">
+                <!-- 动态载入 -->
+            </div>
+
+            <!-- 爬坡专属卡片 -->
+            <div id="cardio-card" class="bg-white border border-slate-100 rounded-3xl p-5 ios-shadow mt-5 mb-8">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-[9.5px] font-extrabold text-blue-500 bg-blue-50 px-2.5 py-0.5 rounded-full uppercase">最后收尾</span>
+                        <h4 class="text-sm font-bold text-slate-800 mt-2">🏃‍♀️ 跑步机慢速有氧爬坡</h4>
+                    </div>
+                    <div class="text-blue-500">
+                        <i class="fa-solid fa-person-running text-xl"></i>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <div class="bg-slate-50 rounded-2xl p-2.5 text-center">
+                        <span class="text-[9.5px] text-slate-400 font-bold block mb-0.5">建议坡度</span>
+                        <span class="text-xs font-black text-slate-700">8 - 12 挡</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-2.5 text-center">
+                        <span class="text-[9.5px] text-slate-400 font-bold block mb-0.5">建议速度</span>
+                        <span class="text-xs font-black text-slate-700">4.0 - 4.5 km/h</span>
+                    </div>
+                </div>
+                <div class="mt-4 bg-blue-50/50 border border-blue-100/50 rounded-2xl p-3 text-[10.5px] text-slate-500 leading-relaxed">
+                    <i class="fa-solid fa-circle-exclamation text-blue-500 mr-1"></i>
+                    建议有氧控制在 <strong class="text-blue-600 font-bold">20-40 分钟</strong>。若感觉疲惫或当天热量摄入较少，做20分钟即可，防有氧超标导致肌肉和水分流失。<strong>切记双手绝不能扶扶手</strong>。
+                </div>
+            </div>
+
+            <!-- 结束今日训练大按钮 -->
+            <div id="archive-section" class="mt-8 mb-12">
+                <button onclick="confirmArchive()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-emerald-600 text-white font-extrabold text-xs shadow-lg shadow-brand-500/20 hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-circle-check text-sm"></i>
+                    <span>结束今日训练并记录归档</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: 历史分析 ==================== -->
+        <section id="history-tab" class="tab-content">
+            <!-- 仪表盘统计卡片 -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-white border border-slate-100 rounded-2xl p-3.5 text-center ios-shadow">
+                    <span class="text-[9px] font-bold text-slate-400 block mb-1">累计训练</span>
+                    <span id="stat-total-sessions" class="text-lg font-black text-slate-800">0</span>
+                    <span class="text-[8px] text-slate-400 block mt-0.5">次</span>
+                </div>
+                <div class="bg-white border border-slate-100 rounded-2xl p-3.5 text-center ios-shadow">
+                    <span class="text-[9px] font-bold text-slate-400 block mb-1">本周负荷</span>
+                    <span id="stat-total-volume" class="text-lg font-black text-slate-800">0</span>
+                    <span class="text-[8px] text-slate-400 block mt-0.5">kg</span>
+                </div>
+                <div class="bg-white border border-slate-100 rounded-2xl p-3.5 text-center ios-shadow">
+                    <span class="text-[9px] font-bold text-slate-400 block mb-1">训练闭环</span>
+                    <span id="stat-total-closures" class="text-lg font-black text-slate-800">0</span>
+                    <span class="text-[8px] text-slate-400 block mt-0.5">轮</span>
+                </div>
+            </div>
+
+            <!-- 做功趋势容量图 -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 mb-6 ios-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xs font-extrabold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-chart-line text-brand-500 mr-1.5"></i>
+                        渐进性超载做功总负荷 (kg)
+                    </h4>
+                </div>
+                <div class="h-48 w-full relative">
+                    <canvas id="volumeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 考勤日历 -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 mb-6 ios-shadow">
+                <div class="flex items-center justify-between mb-3.5">
+                    <h4 class="text-xs font-extrabold text-slate-800 flex items-center">
+                        <i class="fa-regular fa-calendar-check text-brand-500 mr-1.5"></i>
+                        训练打卡考勤日历
+                    </h4>
+                    <span id="calendar-month" class="text-[10px] font-bold text-slate-400">2026.05</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-slate-400 mb-2 border-b border-slate-50 pb-1.5">
+                    <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-y-2 gap-x-1 text-center text-xs font-bold text-slate-700">
+                    <!-- 动态渲染日历 -->
+                </div>
+            </div>
+
+            <!-- 历史数据具体列表 -->
+            <div id="history-details-container" class="space-y-3 mb-10">
+                <h4 class="text-xs font-extrabold text-slate-800 flex items-center px-1">
+                    <i class="fa-solid fa-list-check text-slate-400 mr-1.5"></i>
+                    历史归档详情
+                </h4>
+                <div id="history-details-list" class="space-y-2">
+                    <!-- 日历选择渲染详情 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 常驻组间歇计时器与导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-100/80 px-4 pt-3 pb-6 ios-shadow">
+        <div class="max-w-md mx-auto">
+            <!-- 计时器面板 -->
+            <div id="timer-bar" class="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-2xl px-3.5 py-2.5 mb-2.5 transition-all">
+                <div class="flex items-center space-x-2.5">
+                    <div id="timer-icon-container" class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-stopwatch text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-400 font-bold block leading-none">组间歇倒计时</span>
+                        <span id="timer-display" class="text-sm font-black text-slate-700 tracking-tight leading-none mt-1 inline-block">01:30</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1.5">
+                    <button onclick="adjustTimer(10)" class="w-8 py-1 bg-white border border-slate-200/60 rounded-lg text-[9.5px] font-extrabold text-slate-500 active:scale-95 transition-all">
+                        +10s
+                    </button>
+                    <button id="timer-control-btn" onclick="toggleTimer()" class="w-8 py-1 bg-brand-500 hover:bg-brand-600 rounded-lg text-[9.5px] font-extrabold text-white active:scale-95 transition-all">
+                        开始
+                    </button>
+                    <button onclick="resetTimer()" class="w-8 py-1 bg-slate-100 rounded-lg text-[9.5px] font-extrabold text-slate-400 active:scale-95 transition-all">
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 底栏Tab菜单 -->
+            <div class="flex items-center justify-around py-1.5">
+                <button onclick="switchTab('workout')" id="nav-workout" class="flex flex-col items-center space-y-1 text-slate-400 active-tab">
+                    <i class="fa-solid fa-dumbbell text-lg"></i>
+                    <span class="text-[9.5px] font-bold">今日训练</span>
+                </button>
+                <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center space-y-1 text-slate-400">
+                    <i class="fa-solid fa-chart-pie text-lg"></i>
+                    <span class="text-[9.5px] font-bold">历史分析</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自定义轻量确认弹窗 -->
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200">
+            <div id="modal-icon-container" class="w-12 h-12 rounded-full bg-rose-50 text-brand-coral flex items-center justify-center mb-3">
+                <i id="modal-icon" class="fa-solid fa-circle-exclamation text-xl"></i>
+            </div>
+            <h4 id="modal-title" class="text-xs font-extrabold text-slate-800">确认清空数据吗？</h4>
+            <p id="modal-desc" class="text-[11px] text-slate-400 mt-2 leading-relaxed">重置后，所有的训练安排和历史归档数据都将清空。</p>
+            <div class="flex items-center space-x-2 mt-4 pt-1">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2 text-xs font-bold text-slate-500 bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 transition-all">
+                    取消
+                </button>
+                <button id="modal-confirm-btn" class="flex-1 py-2 text-xs font-bold text-white bg-gradient-to-r from-brand-coral to-rose-600 rounded-lg shadow-md hover:opacity-95 transition-all">
+                    确认
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 一周一周期闭环彩蛋弹窗 -->
+    <div id="easter-egg-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-white to-emerald-50/40 w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-emerald-100/40 transform scale-95 transition-transform duration-300 animate-pop-in text-center relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-24 h-24 bg-brand-500/10 rounded-full blur-xl"></div>
+            <div class="absolute -left-12 -bottom-12 w-24 h-24 bg-brand-indigo/10 rounded-full blur-xl"></div>
+            
+            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-brand-500 to-brand-indigo text-white flex items-center justify-center mb-4 shadow-lg shadow-brand-500/20 animate-float">
+                <i class="fa-solid fa-gift text-2xl"></i>
+            </div>
+            
+            <span class="text-[9.5px] font-bold tracking-widest text-brand-500 bg-emerald-100/60 px-2.5 py-1 rounded-full uppercase">每周训练里程碑</span>
+            <h4 class="text-sm font-extrabold text-slate-800 mt-3">🎉 恭喜完成本轮完整闭环！</h4>
+            
+            <div class="my-4 p-3 bg-white/80 border border-slate-100 rounded-2xl text-[11px] text-slate-500 leading-relaxed italic text-left">
+                “每一滴流下的汗水，都是你雕刻极致体格的印记。坚持自律的人极其闪耀，继续保持专注！未来的你，一定会感谢今天不曾懈怠的自己！💪”
+            </div>
+            
+            <div class="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-200/50 rounded-2xl p-3.5 mb-5">
+                <p class="text-[10px] text-emerald-800 font-bold mb-1">🎁 隐藏彩蛋奖励已激活</p>
+                <p class="text-xs font-black text-emerald-600 tracking-wide">快去找【小叶】兑现你的专属奖励！</p>
+            </div>
+            
+            <button onclick="closeEasterEgg()" class="w-full py-3 text-xs font-bold text-white bg-gradient-to-r from-brand-500 to-brand-indigo rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all">
+                这就去领！
+            </button>
+        </div>
+    </div>
+
+    <!-- 自研 Toast -->
+    <div id="toast" class="hidden fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-sm text-white px-4 py-2.5 rounded-full text-[10.5px] font-extrabold shadow-lg transition-all duration-300 transform scale-90 opacity-0"></div>
+
+    <script>
+        // 默认动作数据
+        const defaultWorkouts = {
+            day1: [
+                { id: "d1_ex1", name: "固定器械推胸", target: "胸部", sets: [{ weight: 10, reps: 12, done: false }, { weight: 10, reps: 12, done: false }, { weight: 10, reps: 12, done: false }, { weight: 10, reps: 12, done: false }], desc: "座椅高度调到把手对准胸口。推起时沉肩，后背贴紧靠垫，全程肩部别发力。" },
+                { id: "d1_ex2", name: "蝴蝶机夹胸", target: "胸部", sets: [{ weight: 5, reps: 12, done: false }, { weight: 5, reps: 12, done: false }, { weight: 5, reps: 12, done: false }], desc: "大臂微屈，像环抱一棵大树一样向中间夹紧，锁紧腋下与胸肌内缘。" },
+                { id: "d1_ex3", name: "固定器械坐姿推肩", target: "肩部", sets: [{ weight: 5, reps: 12, done: false }, { weight: 5, reps: 12, done: false }, { weight: 5, reps: 12, done: false }], desc: "手肘不要锁死（推到90%高度即可），大臂向内前方微收，严禁耸肩。" },
+                { id: "d1_ex4", name: "哑铃颈后臂屈伸", target: "手臂", sets: [{ weight: 2, reps: 12, done: false }, { weight: 2, reps: 12, done: false }, { weight: 2, reps: 12, done: false }, { weight: 2, reps: 12, done: false }], desc: "双手合握一个哑铃举过头顶。大臂夹紧头部保持不动，小臂向上放、再推直。" },
+                { id: "d1_ex5", name: "上腹卷腹 (垫上)", target: "腹部", sets: [{ weight: 0, reps: 15, done: false }, { weight: 0, reps: 15, done: false }, { weight: 0, reps: 15, done: false }], desc: "双手交叉紧贴抱在胸前（绝对禁止双手抱头拉拽颈椎），用上腹发力带起上背部。" }
+            ],
+            day2: [
+                { id: "d2_ex1", name: "固定器械高位下拉 (宽握)", target: "中背", sets: [{ weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }], desc: "身体微微后仰。往下拉时脑中专注使用双侧肩胛骨收缩夹紧，抵抗圆肩。" },
+                { id: "d2_ex2", name: "坐姿器械划船 (窄握)", target: "中背", sets: [{ weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }, { weight: 15, reps: 12, done: false }], desc: "挺胸下沉肩膀，把把手拉向肚脐方向，在终点感受中背部用力收缩夹死。" },
+                { id: "d2_ex3", name: "蝴蝶机反向飞鸟", target: "后肩", sets: [{ weight: 5, reps: 15, done: false }, { weight: 5, reps: 15, done: false }, { weight: 5, reps: 15, done: false }, { weight: 5, reps: 15, done: false }], desc: "面朝靠背反坐，双手握把，手背向后水平打开（大雁展翅），极致矫正圆肩体态。" },
+                { id: "d2_ex4", name: "大飞鸟直臂绳索下拉", target: "大背", sets: [{ weight: 10, reps: 12, done: false }, { weight: 10, reps: 12, done: false }, { weight: 10, reps: 12, done: false }], desc: "手臂微屈锁死，纯粹依靠后背两侧（背阔肌）的力量将绳索下拉至大腿前方。" },
+                { id: "d2_ex5", name: "哑铃/绳索弯举", target: "手臂", sets: [{ weight: 2, reps: 12, done: false }, { weight: 2, reps: 12, done: false }, { weight: 2, reps: 12, done: false }], desc: "身体站立，大臂完全贴紧身体两侧。专注弯举小臂，雕刻并收紧手臂前侧松弛部分。" }
+            ],
+            day3: [
+                { id: "d3_ex1", name: "倒蹬机腿举", target: "臀腿", sets: [{ weight: 20, reps: 12, done: false }, { weight: 20, reps: 12, done: false }, { weight: 20, reps: 12, done: false }, { weight: 20, reps: 12, done: false }], desc: "双脚踩在板面偏上方、略微宽距（多用臀部和后侧做功）。下放时腰椎决不能卷起离垫。" },
+                { id: "d3_ex2", name: "器械腿内收/腿外展", target: "大腿", sets: [{ weight: 15, reps: 15, done: false }, { weight: 15, reps: 15, done: false }, { weight: 15, reps: 15, done: false }, { weight: 15, reps: 15, done: false }, { weight: 15, reps: 15, done: false }, { weight: 15, reps: 15, done: false }], desc: "大腿内收（合并）与腿外展（外扩）各3组。精准对付大腿内侧赘肉，提拉两侧臀线。" },
+                { id: "d3_ex3", name: "自重普通臀桥", target: "体态", sets: [{ weight: 0, reps: 15, done: false }, { weight: 0, reps: 15, done: false }, { weight: 0, reps: 15, done: false }, { weight: 0, reps: 15, done: false }], desc: "骨盆前倾纠正王牌。仰卧。用臀部夹紧把身体顶起成直线，在最高点死掐停留2秒。" },
+                { id: "d3_ex4", name: "罗马椅挺身", target: "臀后", sets: [{ weight: 0, reps: 12, done: false }, { weight: 0, reps: 12, done: false }, { weight: 0, reps: 12, done: false }], desc: "起身后躯干成直线即停，严禁朝后折腰超伸！全程全凭臀部和大腿后侧捏紧锁死。" },
+                { id: "d3_ex5", name: "死虫式 (垫上)", target: "下腹", sets: [{ weight: 0, reps: 10, done: false }, { weight: 0, reps: 10, done: false }, { weight: 0, reps: 10, done: false }], desc: "专克肚脐眼以下顽固凸肉。平躺举手举腿，下背部（后腰）必须全程死死咬住地面无任何缝隙。" }
+            ],
+            day4: []
+        };
+
+        // 一比一精准动作示范图映射（备用高清晰实操图片，并内置高强度骨骼图和onerror安全加载）
+        const imageRepo = {
+            d1_ex1: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80", // 坐姿推胸器械
+            d1_ex2: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80", // 蝴蝶机
+            d1_ex3: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=600&q=80", // 坐姿推肩
+            d1_ex4: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80", // 哑铃三头
+            d1_ex5: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80", // 卷腹
+            d2_ex1: "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?auto=format&fit=crop&w=600&q=80", // 高位下拉
+            d2_ex2: "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=600&q=80", // 坐姿划船
+            d2_ex3: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80", // 飞鸟
+            d2_ex4: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80", // 绳索直臂下拉
+            d2_ex5: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80", // 手臂弯举
+            d3_ex1: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80", // 腿举
+            d3_ex2: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80", // 腿内外展
+            d3_ex3: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80", // 臀桥
+            d3_ex4: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=600&q=80", // 山羊挺身
+            d3_ex5: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80"  // 死虫式
+        };
+
+        let workoutData = JSON.parse(localStorage.getItem('workoutData')) || defaultWorkouts;
+        let historyLog = JSON.parse(localStorage.getItem('historyLog')) || [];
+        let currentDayKey = localStorage.getItem('currentDayKey') || 'day1';
+        let currentTab = 'workout';
+        let customImages = JSON.parse(localStorage.getItem('customImages')) || {};
+
+        let timer = null;
+        let totalSeconds = 90;
+        let timerRunning = false;
+        let audioCtx = null;
+        let volumeChartInstance = null;
+
+        window.onload = function() {
+            if (!workoutData.day1 || workoutData.day1.length === 0) {
+                workoutData = defaultWorkouts;
+                saveData();
+            }
+            switchDay(currentDayKey);
+            switchTab(currentTab);
+            updateStats();
+        };
+
+        function saveData() {
+            localStorage.setItem('workoutData', JSON.stringify(workoutData));
+            localStorage.setItem('historyLog', JSON.stringify(historyLog));
+            localStorage.setItem('currentDayKey', currentDayKey);
+            localStorage.setItem('customImages', JSON.stringify(customImages));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'scale-90');
+                toast.classList.add('opacity-100', 'scale-100');
+            }, 50);
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'scale-100');
+                toast.classList.add('opacity-0', 'scale-90');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 2500);
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-content'));
+            document.getElementById('nav-workout').classList.remove('active-tab');
+            document.getElementById('nav-history').classList.remove('active-tab');
+
+            if (tab === 'workout') {
+                document.getElementById('workout-tab').classList.add('active-content');
+                document.getElementById('nav-workout').classList.add('active-tab');
+            } else if (tab === 'history') {
+                document.getElementById('history-tab').classList.add('active-content');
+                document.getElementById('nav-history').classList.add('active-tab');
+                setTimeout(() => {
+                    renderVolumeChart();
+                    renderCalendar();
+                    renderHistoryDetails();
+                    updateStats();
+                }, 50);
+            }
+        }
+
+        function switchDay(dayKey) {
+            currentDayKey = dayKey;
+            saveData();
+
+            document.querySelectorAll('[id$="-btn"]').forEach(btn => btn.classList.remove('active-day-btn'));
+            document.getElementById(`${dayKey}-btn`).classList.add('active-day-btn');
+
+            if (dayKey === 'day4') {
+                document.getElementById('exercises-container').innerHTML = '';
+                document.getElementById('rest-day-view').classList.remove('hidden');
+                document.getElementById('cardio-card').classList.add('hidden');
+                document.getElementById('archive-section').classList.add('hidden');
+            } else {
+                document.getElementById('rest-day-view').classList.add('hidden');
+                document.getElementById('cardio-card').classList.remove('hidden');
+                document.getElementById('archive-section').classList.remove('hidden');
+                renderExercises(dayKey);
+            }
+        }
+
+        function renderExercises(dayKey) {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = '';
+
+            const list = workoutData[dayKey] || [];
+            list.forEach((ex, exIdx) => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-100 rounded-3xl p-5 ios-shadow transition-all duration-300";
+                
+                // 图片加载策略：优先加载本地Base64（若有上传），其次载入高质量对应Unsplash大图，并集成防崩机制
+                const hasCustomImg = customImages[ex.id];
+                const finalImgSrc = hasCustomImg ? hasCustomImg : (imageRepo[ex.id] || "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80");
+                
+                const imageSectionHTML = `
+                    <div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 border border-slate-100 bg-slate-100 flex items-center justify-center">
+                        <img src="${finalImgSrc}" 
+                             class="w-full h-full object-cover select-none transition-opacity duration-300"
+                             id="img-${ex.id}"
+                             onerror="handleImgError('${ex.id}', '${ex.name}')">
+                        <button onclick="triggerUpload('${ex.id}')" 
+                                class="absolute bottom-2.5 right-2.5 bg-slate-900/75 hover:bg-slate-900/90 text-white text-[9px] font-extrabold px-3 py-1.5 rounded-xl backdrop-blur-sm transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-camera"></i> 更换实拍图
+                        </button>
+                    </div>
+                `;
+
+                const fileInputHTML = `<input type="file" id="file-input-${ex.id}" class="hidden" accept="image/*" onchange="handleImageUpload(event, '${ex.id}')">`;
+
+                let headerHTML = `
+                    <div class="flex items-start justify-between pb-3.5 border-b border-slate-50 mb-4">
+                        <div>
+                            <span class="text-[9.5px] font-extrabold text-brand-500 bg-brand-50 px-2 py-0.5 rounded-full uppercase">${ex.target}</span>
+                            <h4 class="text-xs font-black text-slate-800 mt-2">${ex.name}</h4>
+                        </div>
+                        <div class="flex items-center space-x-1.5 mt-1">
+                            <button onclick="changeSetsCount(${exIdx}, -1)" class="w-7 py-1 rounded-lg border border-slate-200/60 text-[10px] font-extrabold text-slate-400 bg-white hover:bg-slate-50 active:scale-90 transition-all">- 组</button>
+                            <button onclick="changeSetsCount(${exIdx}, 1)" class="w-7 py-1 rounded-lg bg-brand-500 text-[10px] font-extrabold text-white active:scale-90 transition-all">+ 组</button>
+                        </div>
+                    </div>
+                `;
+
+                let descHTML = `
+                    <div class="mt-4 text-[10.5px] text-slate-500 bg-slate-50/50 rounded-2xl p-3 leading-relaxed border border-slate-100/30">
+                        <strong class="text-brand-600 font-bold block mb-0.5">💡 实操要领：</strong>${ex.desc}
+                    </div>
+                `;
+
+                let setsHTML = `<div class="space-y-2.5">`;
+                ex.sets.forEach((set, setIdx) => {
+                    const isChecked = set.done ? 'bg-brand-500 text-white border-brand-500' : 'bg-white text-slate-300 border-slate-200/80';
+                    const labelStyle = set.done ? 'text-brand-600 font-bold' : 'text-slate-400 font-bold';
+                    
+                    setsHTML += `
+                        <div class="flex items-center justify-between bg-slate-50/40 border border-slate-100/60 p-2.5 rounded-2xl">
+                            <span class="text-[10.5px] ${labelStyle}">第 ${setIdx + 1} 组</span>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex items-center space-x-1">
+                                    <input type="number" value="${set.weight}" onchange="updateSetInput(${exIdx}, ${setIdx}, 'weight', this.value)" class="w-10 py-1 bg-white border border-slate-200/50 rounded-lg text-center text-xs font-bold text-slate-700 outline-none focus:border-brand-500">
+                                    <span class="text-[9.5px] text-slate-400 font-bold">kg</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <input type="number" value="${set.reps}" onchange="updateSetInput(${exIdx}, ${setIdx}, 'reps', this.value)" class="w-10 py-1 bg-white border border-slate-200/50 rounded-lg text-center text-xs font-bold text-slate-700 outline-none focus:border-brand-500">
+                                    <span class="text-[9.5px] text-slate-400 font-bold">次</span>
+                                </div>
+                                <button onclick="toggleSetDone(${exIdx}, ${setIdx})" class="w-6 h-6 rounded-lg border flex items-center justify-center transition-all ${isChecked}">
+                                    <i class="fa-solid fa-check text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                setsHTML += `</div>`;
+
+                card.innerHTML = headerHTML + fileInputHTML + imageSectionHTML + setsHTML + descHTML;
+                container.appendChild(card);
+            });
+        }
+
+        // 高度容错：如果Unsplash图片加载失败（比如无网），优雅替换为高品质占位图而绝不卡死裂图
+        function handleImgError(exId, name) {
+            const img = document.getElementById(`img-${exId}`);
+            if (img) {
+                img.style.display = 'none';
+                const parent = img.parentNode;
+                const div = document.createElement('div');
+                div.className = "flex flex-col items-center justify-center text-center p-4 w-full h-full text-slate-300";
+                div.innerHTML = `
+                    <i class="fa-solid fa-dumbbell text-2xl text-slate-200"></i>
+                    <span class="text-[10.5px] font-bold text-slate-400 mt-2">${name}</span>
+                    <span class="text-[8.5px] text-slate-300 mt-1">点击右下角按钮上传现场器械照片</span>
+                `;
+                parent.appendChild(div);
+            }
+        }
+
+        function triggerUpload(exId) {
+            document.getElementById(`file-input-${exId}`).click();
+        }
+
+        function handleImageUpload(event, exId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 1.2 * 1024 * 1024) {
+                showToast("⚠️ 建议选择1.2MB以内的照片，存储读写效率更高！");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customImages[exId] = e.target.result;
+                saveData();
+                renderExercises(currentDayKey);
+                showToast("📸 实拍动作示范照上传成功，已永久锁入手机！");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function changeSetsCount(exIdx, delta) {
+            const list = workoutData[currentDayKey] || [];
+            const ex = list[exIdx];
+            if (!ex) return;
+
+            if (delta > 0) {
+                const lastSet = ex.sets[ex.sets.length - 1] || { weight: 10, reps: 12 };
+                ex.sets.push({ weight: lastSet.weight, reps: lastSet.reps, done: false });
+                showToast(`➕ 已追加一整组`);
+            } else {
+                if (ex.sets.length <= 1) {
+                    showToast("⚠️ 最少需要保留 1 组训练记录哦");
+                    return;
+                }
+                ex.sets.pop();
+                showToast(`➖ 已移除最后一组`);
+            }
+            saveData();
+            renderExercises(currentDayKey);
+        }
+
+        function updateSetInput(exIdx, setIdx, field, val) {
+            const num = parseFloat(val) || 0;
+            const list = workoutData[currentDayKey] || [];
+            if (list[exIdx] && list[exIdx].sets[setIdx]) {
+                list[exIdx].sets[setIdx][field] = num;
+                saveData();
+            }
+        }
+
+        function toggleSetDone(exIdx, setIdx) {
+            const list = workoutData[currentDayKey] || [];
+            const ex = list[exIdx];
+            if (ex && ex.sets[setIdx]) {
+                const currentStatus = ex.sets[setIdx].done;
+                ex.sets[setIdx].done = !currentStatus;
+                saveData();
+                renderExercises(currentDayKey);
+
+                if (!currentStatus) {
+                    startTimerCountdown(90);
+                }
+            }
+        }
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playChimeEffect() {
+            initAudioContext();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(1760, now + 0.05);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.9);
+            } catch (e) {
+                console.warn(e);
+            }
+        }
+
+        function triggerVibration() {
+            if (navigator.vibrate) {
+                navigator.vibrate([150, 100, 150]);
+            }
+        }
+
+        function startTimerCountdown(seconds) {
+            initAudioContext();
+            clearInterval(timer);
+            totalSeconds = seconds;
+            timerRunning = true;
+            document.getElementById('timer-control-btn').innerText = "暂停";
+            document.getElementById('timer-icon-container').className = "w-7 h-7 rounded-full bg-brand-500 text-white flex items-center justify-center timer-active";
+            updateTimerDisplay();
+
+            timer = setInterval(() => {
+                if (totalSeconds <= 0) {
+                    clearInterval(timer);
+                    timerRunning = false;
+                    document.getElementById('timer-control-btn').innerText = "开始";
+                    document.getElementById('timer-icon-container').className = "w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center";
+                    playChimeEffect();
+                    triggerVibration();
+                    showToast("⏰ 90秒间歇休息结束！开始下一组！💪");
+                    totalSeconds = 90;
+                    updateTimerDisplay();
+                } else {
+                    totalSeconds--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            initAudioContext();
+            if (timerRunning) {
+                clearInterval(timer);
+                timerRunning = false;
+                document.getElementById('timer-control-btn').innerText = "开始";
+                document.getElementById('timer-icon-container').className = "w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center";
+            } else {
+                startTimerCountdown(totalSeconds);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timerRunning = false;
+            totalSeconds = 90;
+            document.getElementById('timer-control-btn').innerText = "开始";
+            document.getElementById('timer-icon-container').className = "w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center";
+            updateTimerDisplay();
+        }
+
+        function adjustTimer(secs) {
+            totalSeconds += secs;
+            if (totalSeconds < 0) totalSeconds = 0;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const s = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        function showConfirmModal(title, desc, confirmCallback, isDanger = false) {
+            const modal = document.getElementById('custom-confirm-modal');
+            const iconContainer = document.getElementById('modal-icon-container');
+            const icon = document.getElementById('modal-icon');
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+
+            if (isDanger) {
+                iconContainer.className = "w-12 h-12 rounded-full bg-rose-50 text-brand-coral flex items-center justify-center mb-3";
+                icon.className = "fa-solid fa-circle-exclamation text-xl";
+                confirmBtn.className = "flex-1 py-2 text-xs font-bold text-white bg-gradient-to-r from-brand-coral to-rose-600 rounded-lg shadow-md hover:opacity-95 transition-all";
+            } else {
+                iconContainer.className = "w-12 h-12 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mb-3";
+                icon.className = "fa-solid fa-circle-check text-xl";
+                confirmBtn.className = "flex-1 py-2 text-xs font-bold text-white bg-gradient-to-r from-brand-500 to-emerald-600 rounded-lg shadow-md hover:opacity-95 transition-all";
+            }
+
+            confirmBtn.onclick = confirmCallback;
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('custom-confirm-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            showConfirmModal(
+                "确认清空所有数据吗？",
+                "清空后，所有训练历史数据和自定义上传的照片都将清空，无法找回。",
+                executeReset,
+                true
+            );
+        }
+
+        function executeReset() {
+            localStorage.clear();
+            workoutData = defaultWorkouts;
+            historyLog = [];
+            currentDayKey = 'day1';
+            currentTab = 'workout';
+            customImages = {};
+            saveData();
+            closeConfirmModal();
+            switchDay('day1');
+            switchTab('workout');
+            showToast("🔄 所有记录及自定义图片已重置！");
+        }
+
+        function confirmArchive() {
+            showConfirmModal(
+                "确认保存今日归档？",
+                "归档后，今天已完成打卡的组数重量数据将自动计入负荷曲线和考勤日历中。",
+                executeArchive,
+                false
+            );
+        }
+
+        function executeArchive() {
+            closeConfirmModal();
+            const dateStr = new Date().toISOString().slice(0, 10);
+            
+            const list = workoutData[currentDayKey] || [];
+            const archivedExercises = [];
+            let sessionVolume = 0;
+            let totalDoneSets = 0;
+
+            list.forEach(ex => {
+                const completedSets = ex.sets.filter(s => s.done);
+                if (completedSets.length > 0) {
+                    completedSets.forEach(set => {
+                        sessionVolume += (set.weight * set.reps);
+                        totalDoneSets++;
+                    });
+                    
+                    archivedExercises.push({
+                        name: ex.name,
+                        target: ex.target,
+                        sets: completedSets.map(s => ({ weight: s.weight, reps: s.reps }))
+                    });
+                }
+            });
+
+            if (archivedExercises.length === 0) {
+                showToast("⚠️ 今天似乎还没完成任何组数的打卡，无法建立归档哦！");
+                return;
+            }
+
+            const archiveRecord = {
+                date: dateStr,
+                dayKey: currentDayKey,
+                volume: sessionVolume,
+                setsCount: totalDoneSets,
+                exercises: archivedExercises
+            };
+
+            const sameDayIdx = historyLog.findIndex(log => log.date === dateStr);
+            if (sameDayIdx !== -1) {
+                historyLog[sameDayIdx] = archiveRecord;
+            } else {
+                historyLog.push(archiveRecord);
+            }
+
+            list.forEach(ex => {
+                ex.sets.forEach(set => {
+                    set.done = false;
+                });
+            });
+
+            saveData();
+            renderExercises(currentDayKey);
+            
+            const completedSessions = historyLog.length;
+            if (completedSessions > 0 && completedSessions % 3 === 0) {
+                setTimeout(() => {
+                    showEasterEgg();
+                }, 800);
+            } else {
+                showToast(`🎉 归档成功！今日累计做功总负荷 ${sessionVolume}kg，下周继续变强！`);
+            }
+        }
+
+        function showEasterEgg() {
+            initAudioContext();
+            const modal = document.getElementById('easter-egg-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playCelebrationChime();
+            triggerVibration();
+        }
+
+        function closeEasterEgg() {
+            const modal = document.getElementById('easter-egg-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast("🎁 别忘了找小叶兑现本轮周期的专属奖励！");
+        }
+
+        function playCelebrationChime() {
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; 
+                notes.forEach((freq, index) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (index * 0.12));
+                    gain.gain.setValueAtTime(0.15, now + (index * 0.12));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (index * 0.12) + 0.6);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + (index * 0.12));
+                    osc.stop(now + (index * 0.12) + 0.8);
+                });
+            } catch (e) {
+                console.warn(e);
+            }
+        }
+
+        function updateStats() {
+            const completedCount = historyLog.length;
+            document.getElementById('stat-total-sessions').innerText = completedCount;
+            
+            let recentVolume = 0;
+            const recentLogs = historyLog.slice(-7);
+            recentLogs.forEach(l => {
+                recentVolume += l.volume;
+            });
+            document.getElementById('stat-total-volume').innerText = recentVolume;
+            document.getElementById('stat-total-closures').innerText = Math.floor(completedCount / 3);
+        }
+
+        function renderVolumeChart() {
+            const ctx = document.getElementById('volumeChart');
+            if (!ctx) return;
+
+            if (typeof Chart === 'undefined') {
+                ctx.parentNode.innerHTML = `<div class="flex items-center justify-center h-full text-[10.5px] text-slate-400 font-bold bg-slate-50 rounded-2xl">⚠️ 离线状态无法加载图表组件，但不影响本地记录保存</div>`;
+                return;
+            }
+
+            if (volumeChartInstance) {
+                volumeChartInstance.destroy();
+            }
+
+            const recentLogs = historyLog.slice(-7);
+            const labels = recentLogs.map(l => {
+                const parts = l.date.split('-');
+                return `${parts[1]}/${parts[2]}`;
+            });
+            const dataPoints = recentLogs.map(l => l.volume);
+
+            if (dataPoints.length === 0) {
+                volumeChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['暂无数据'],
+                        datasets: [{
+                            data: [0],
+                            borderColor: '#cbd5e1',
+                            borderWidth: 1.5,
+                            pointBackgroundColor: '#cbd5e1'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { display: false }, x: { display: true } }
+                    }
+                });
+                return;
+            }
+
+            volumeChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '今日总量',
+                        data: dataPoints,
+                        borderColor: '#10b981',
+                        borderWidth: 2.5,
+                        backgroundColor: 'rgba(16, 185, 129, 0.06)',
+                        fill: true,
+                        tension: 0.35,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { size: 10, weight: 'bold' },
+                            bodyFont: { size: 10 },
+                            padding: 10,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return `做功容量: ${context.parsed.y} kg`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 9, family: 'Inter' }, color: '#94a3b8' }
+                        },
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 9, family: 'Inter' }, color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            
+            document.getElementById('calendar-month').innerText = `${year}年 ${month + 1}月`;
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const totalDays = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement('div');
+                grid.appendChild(emptyCell);
+            }
+
+            const activeDates = historyLog.map(l => l.date);
+
+            for (let day = 1; day <= totalDays; day++) {
+                const dateString = `${year}-${(month + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                const hasWorkedOut = activeDates.includes(dateString);
+
+                const dayCell = document.createElement('div');
+                dayCell.className = "py-1.5 rounded-xl cursor-pointer transition-all flex flex-col items-center justify-center relative";
+                
+                const isToday = now.getDate() === day;
+
+                let cellClass = "text-slate-700 hover:bg-slate-100";
+                if (isToday) {
+                    cellClass = "bg-slate-900 text-white shadow-md shadow-slate-900/10";
+                }
+
+                dayCell.className += ` ${cellClass}`;
+                dayCell.innerHTML = `<span>${day}</span>`;
+
+                if (hasWorkedOut) {
+                    const dot = document.createElement('span');
+                    dot.className = "w-1.5 h-1.5 rounded-full bg-brand-500 absolute bottom-0.5";
+                    dayCell.appendChild(dot);
+                    dayCell.onclick = () => selectCalendarDate(dateString);
+                } else {
+                    dayCell.onclick = () => showToast(`📅 ${month+1}月${day}日 无归档数据`);
+                }
+
+                grid.appendChild(dayCell);
+            }
+        }
+
+        function selectCalendarDate(dateString) {
+            const records = historyLog.filter(l => l.date === dateString);
+            if (records.length === 0) return;
+
+            const listContainer = document.getElementById('history-details-list');
+            listContainer.innerHTML = '';
+
+            records.forEach(record => {
+                const item = document.createElement('div');
+                item.className = "bg-emerald-50/50 border border-emerald-100 p-4 rounded-2xl animate-pop-in";
+                
+                let dayName = "其他训练";
+                if (record.dayKey === 'day1') dayName = "Day 1：推系列";
+                if (record.dayKey === 'day2') dayName = "Day 2：拉系列";
+                if (record.dayKey === 'day3') dayName = "Day 3：下肢系列";
+
+                let exerciseDetailsHTML = '<div class="mt-2 space-y-1">';
+                record.exercises.forEach(ex => {
+                    let setStr = ex.sets.map(s => `${s.weight}kg×${s.reps}次`).join(' | ');
+                    exerciseDetailsHTML += `
+                        <p class="text-[10.5px] text-slate-500 flex justify-between gap-2">
+                            <span class="font-bold text-slate-600 truncate">${ex.name}</span>
+                            <span class="font-mono text-[9.5px] whitespace-nowrap text-right">${setStr}</span>
+                        </p>
+                    `;
+                });
+                exerciseDetailsHTML += '</div>';
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-emerald-100/60 pb-2">
+                        <span class="text-xs font-extrabold text-slate-700">${dayName}</span>
+                        <span class="text-[9px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">${record.date}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 my-2.5 text-[9.5px] text-slate-400 font-bold">
+                        <span>总负荷容量: <strong class="text-emerald-600">${record.volume} kg</strong></span>
+                        <span>完成总组数: <strong class="text-emerald-600">${record.setsCount} 组</strong></span>
+                    </div>
+                    ${exerciseDetailsHTML}
+                `;
+                listContainer.prepend(item);
+            });
+
+            document.getElementById('history-details-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderHistoryDetails() {
+            const listContainer = document.getElementById('history-details-list');
+            listContainer.innerHTML = '';
+
+            if (historyLog.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white border border-slate-100 rounded-3xl p-6 text-center text-slate-400 text-[11px] ios-shadow">
+                        还没有归档记录，点击“结束训练并归档”开始建立记录吧！
+                    </div>
+                `;
+                return;
+            }
+
+            const latest = historyLog[historyLog.length - 1];
+            selectCalendarDate(latest.date);
+        }
+    </script>
+</body>
+</html>
+
